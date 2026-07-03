@@ -1,0 +1,15 @@
+## .NET
+bin/
+obj/
+*.user
+
+## IDE
+.vs/
+.vscode/
+*.suo
+
+## OS
+.DS_Store
+
+## Node (MCP tool servers under .claude/mcp-servers/*)
+node_modules/

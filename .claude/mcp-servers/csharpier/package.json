@@ -1,0 +1,13 @@
+{
+  "name": "flappybird-csharpier-mcp",
+  "version": "1.0.0",
+  "private": true,
+  "type": "module",
+  "description": "MCP server exposing a run_csharpier tool that formats/checks this repo's C# code.",
+  "main": "server.mjs",
+  "dependencies": {
+    "@anthropic-ai/claude-agent-sdk": "^0.3.200",
+    "@modelcontextprotocol/sdk": "^1.29.0",
+    "zod": "^4.0.0"
+  }
+}

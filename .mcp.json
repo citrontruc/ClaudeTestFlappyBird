@@ -1,0 +1,8 @@
+{
+  "mcpServers": {
+    "csharpier-tool": {
+      "command": "node",
+      "args": [".claude/mcp-servers/csharpier/server.mjs"]
+    }
+  }
+}
