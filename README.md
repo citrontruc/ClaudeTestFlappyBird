@@ -5,6 +5,7 @@ A Flappy Bird clone built with .NET 10 and [Raylib-cs](https://github.com/ChrisD
 ## Controls
 
 - **Space** — start the game from the menu, flap while playing, restart after game over.
+- **Left / Right** — on the menu, cycle through the 7 available bird colors before you start.
 
 Your best score is saved automatically and shown on the menu and game-over screens.
 

@@ -6,6 +6,9 @@ namespace FlappyBird.Core;
 /// </summary>
 public sealed class GameCore
 {
+    /// <summary>Number of selectable bird colors (see Assets/Player/StyleBird1/Bird1-1..7.png).</summary>
+    public const int BirdColorCount = 7;
+
     private readonly GameConfig _config;
     private readonly Random _random;
     private readonly HighScoreStore _highScoreStore;
@@ -16,6 +19,7 @@ public sealed class GameCore
     public List<PipePair> Pipes { get; } = new();
     public int Score { get; private set; }
     public int HighScore { get; private set; }
+    public int BirdColorIndex { get; private set; }
 
     public GameCore(GameConfig config, HighScoreStore highScoreStore, Random? random = null)
     {
@@ -53,6 +57,24 @@ public sealed class GameCore
                 Phase = GamePhase.Playing;
                 Bird.Jump();
                 break;
+        }
+    }
+
+    /// <summary>Cycles the chosen bird color. Only has an effect on the menu screen, before playing.</summary>
+    public void SelectNextBirdColor()
+    {
+        if (Phase == GamePhase.Menu)
+        {
+            BirdColorIndex = (BirdColorIndex + 1) % BirdColorCount;
+        }
+    }
+
+    /// <summary>Cycles the chosen bird color. Only has an effect on the menu screen, before playing.</summary>
+    public void SelectPreviousBirdColor()
+    {
+        if (Phase == GamePhase.Menu)
+        {
+            BirdColorIndex = (BirdColorIndex - 1 + BirdColorCount) % BirdColorCount;
         }
     }
 

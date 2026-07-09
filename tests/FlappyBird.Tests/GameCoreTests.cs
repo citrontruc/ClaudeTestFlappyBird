@@ -104,4 +104,39 @@ public class GameCoreTests
 
         Assert.True(game.Score >= 1);
     }
+
+    [Fact]
+    public void SelectNextBirdColor_WrapsAroundAtTheEnd()
+    {
+        var (game, _) = CreateGame();
+
+        for (int i = 0; i < GameCore.BirdColorCount; i++)
+        {
+            game.SelectNextBirdColor();
+        }
+
+        Assert.Equal(0, game.BirdColorIndex);
+    }
+
+    [Fact]
+    public void SelectPreviousBirdColor_WrapsAroundAtTheStart()
+    {
+        var (game, _) = CreateGame();
+
+        game.SelectPreviousBirdColor();
+
+        Assert.Equal(GameCore.BirdColorCount - 1, game.BirdColorIndex);
+    }
+
+    [Fact]
+    public void SelectBirdColor_HasNoEffect_OncePlaying()
+    {
+        var (game, _) = CreateGame();
+        game.PressJump();
+        int colorBeforeAttempt = game.BirdColorIndex;
+
+        game.SelectNextBirdColor();
+
+        Assert.Equal(colorBeforeAttempt, game.BirdColorIndex);
+    }
 }

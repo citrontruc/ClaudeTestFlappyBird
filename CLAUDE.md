@@ -5,6 +5,9 @@ A Flappy Bird clone built with .NET 10 and [Raylib-cs](https://github.com/ChrisD
 ## Gameplay
 
 - Space: start from the menu, flap while playing, restart after game over.
+- Left/Right on the menu: cycle the bird's color (`GameCore.SelectNextBirdColor()` /
+  `SelectPreviousBirdColor()`, 7 colors from `Assets/Player/StyleBird1/Bird1-1..7.png`). Only has
+  an effect while `Phase == Menu`; the choice persists across restarts.
 - Menu → Playing → GameOver state machine, driven by `GameCore.PressJump()`.
 - High score persists across runs at `%LocalAppData%/FlappyBird/highscore.txt`
   (`HighScoreStore.DefaultFilePath()`).

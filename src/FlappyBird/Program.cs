@@ -25,6 +25,16 @@ while (!Raylib.WindowShouldClose())
         game.PressJump();
     }
 
+    if (Raylib.IsKeyPressed(KeyboardKey.Right))
+    {
+        game.SelectNextBirdColor();
+    }
+
+    if (Raylib.IsKeyPressed(KeyboardKey.Left))
+    {
+        game.SelectPreviousBirdColor();
+    }
+
     game.Update(deltaTime);
     bird.Update(deltaTime);
     if (game.Phase == GamePhase.Playing)
@@ -49,7 +59,7 @@ while (!Raylib.WindowShouldClose())
     }
 
     tileset.DrawScrollingGround(groundScroll, config.ScreenWidth, config.FloorY);
-    bird.Draw(game.Bird);
+    bird.Draw(game.Bird, game.BirdColorIndex);
 
     switch (game.Phase)
     {

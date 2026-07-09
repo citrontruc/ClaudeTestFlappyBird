@@ -16,6 +16,13 @@ public static class Hud
     public static void DrawMenu(int highScore, float screenWidth, float screenHeight)
     {
         DrawCentered("FLAPPY BIRD", screenWidth, screenHeight * 0.3f, 32, Color.White);
+        DrawCentered(
+            "<-  LEFT / RIGHT to change color  ->",
+            screenWidth,
+            screenHeight * 0.4f,
+            16,
+            Color.Black
+        );
         DrawCentered("Press SPACE to start", screenWidth, screenHeight * 0.55f, 20, Color.White);
         DrawCentered(
             $"High score: {highScore}",
